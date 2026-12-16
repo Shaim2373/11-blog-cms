@@ -1,4 +1,4 @@
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),Database=require('better-sqlite3');
 const PORT=Number(process.env.PORT||3000),ENTITY="articles",FIELDS=["title","summary","status"],SEED=[{"id":"a-1","title":"Dashboard design","summary":"A guide","status":"published"}];
 const DIR=path.join(__dirname,'data'),FILE=path.join(DIR,ENTITY+'.json');
 const db=new Database(path.join(DIR,"app.sqlite"));db.pragma("journal_mode = WAL");db.exec("CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS app_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL); CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); INSERT OR IGNORE INTO schema_migrations(version) VALUES(1); INSERT OR IGNORE INTO app_meta(key,value) VALUES('seeded','0')");
