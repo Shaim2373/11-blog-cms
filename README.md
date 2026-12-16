@@ -1,17 +1,14 @@
-# Draftline CMS — Blog Content Management
+# Draftline CMS — Article Management MVP
 
-A responsive full-stack blog content management portfolio application.
+A responsive article management portfolio MVP with a Node.js API and SQLite persistence.
 
-## Features
-- Create, edit, publish and delete articles
-- Search/filter article records
-- Draft/published status field
-- Node.js REST API with request validation
-- SQLite article persistence
-- Register/login interface with bearer-token storage
+## Implemented
+- Create, edit, delete and search article records
+- Title, summary and status fields
+- Backend API persistence using SQLite
+- Register/login interface and bearer-token storage
 - Optional API authentication enforcement
-
-The browser UI reads and writes article records through the backend API. The browser stores only the optional session token.
+- Responsive interface and safe text rendering
 
 ## Run locally
 Requirements: Node.js 20+ and npm.
@@ -33,8 +30,8 @@ Open http://localhost:3000.
 - `DELETE /api/articles/:id`
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 
-## Authentication and storage
-Authentication is optional by default. To require a valid bearer token for article API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
+## Authentication and data
+Authentication is optional by default. Set `AUTH_REQUIRED=true` and a random `SESSION_SECRET` of at least 32 characters to protect article API routes. Articles use `data/app.sqlite`; password hashes use `data/users.json`.
 
 Bash:
 ```bash
@@ -48,10 +45,8 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Article records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
-
-## Scope
-Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio CMS MVP, not a production publishing platform. Add HTTPS, authorization roles, backups, rate limiting and monitoring before public deployment.
+## Not included yet
+Rich-text editing, image/media uploads, slug generation, public publishing pages, roles/permissions, version history and per-user content isolation. This is not a production CMS.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
