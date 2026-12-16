@@ -46,7 +46,7 @@ npm start
 ```
 
 ## Not included yet
-Rich-text editing, image/media uploads, slug generation, public publishing pages, roles/permissions, version history and per-user content isolation. This is not a production CMS.
+All authenticated users currently share the same dataset; per-user record ownership/isolation is not implemented. Rich-text editing, image/media uploads, slug generation, public publishing pages, roles/permissions, version history and per-user content isolation. This is not a production CMS.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
