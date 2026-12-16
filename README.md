@@ -1,26 +1,19 @@
 # Draftline CMS — Blog Content Management
 
-Responsive blog CMS interface with browser-local interactions and a separately testable Node.js API.
+A responsive full-stack blog content management portfolio application.
 
-## Browser UI
-- Create, edit, publish and delete article drafts
-- Filter draft and published content
-- Local browser persistence using localStorage
+## Features
+- Create, edit, publish and delete articles
+- Search/filter article records
+- Draft/published status field
+- Node.js REST API with request validation
+- SQLite article persistence
+- Register/login interface with bearer-token storage
+- Optional API authentication enforcement
 
-The browser UI currently stores content in localStorage; it is **not yet wired to the REST API**.
+The browser UI reads and writes article records through the backend API. The browser stores only the optional session token.
 
-## REST API
-The Node.js API provides article CRUD, search, validation, SQLite persistence, health checks, and optional bearer-token authentication.
-
-- `GET /api/health`
-- `GET /api/articles?q=keyword`
-- `GET /api/articles/:id`
-- `POST /api/articles` — `{"title":"Article title","summary":"Short summary","status":"draft"}`
-- `PATCH /api/articles/:id`
-- `DELETE /api/articles/:id`
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-
-## Run and test
+## Run locally
 Requirements: Node.js 20+ and npm.
 
 ```bash
@@ -29,9 +22,19 @@ npm test
 npm start
 ```
 
-Open http://localhost:3000. The API is available under `/api`.
+Open http://localhost:3000.
 
-To require authentication for article API routes, set a random `SESSION_SECRET` of at least 32 characters and enable `AUTH_REQUIRED=true` before starting the server.
+## API
+- `GET /api/health`
+- `GET /api/articles?q=keyword`
+- `GET /api/articles/:id`
+- `POST /api/articles` — `{"title":"Article title","summary":"Short summary","status":"draft"}`
+- `PATCH /api/articles/:id`
+- `DELETE /api/articles/:id`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+
+## Authentication and storage
+Authentication is optional by default. To require a valid bearer token for article API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
 
 Bash:
 ```bash
@@ -45,13 +48,13 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-User credentials are stored in `data/users.json`; article records use SQLite in `data/app.sqlite`.
+Article records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
 
-## Limitations
-The browser UI and API are separate at this version. Authentication is optional unless enabled. This is a portfolio CMS MVP, not a production publishing platform.
+## Scope
+This is a portfolio CMS MVP, not a production publishing platform. Add HTTPS, authorization roles, backups, rate limiting and monitoring before public deployment.
 
 ## Stack
-HTML · CSS · Vanilla JavaScript · Node.js · SQLite
+HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
 
 ## License
 MIT
