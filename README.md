@@ -51,7 +51,7 @@ npm start
 Article records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
 
 ## Scope
-This is a portfolio CMS MVP, not a production publishing platform. Add HTTPS, authorization roles, backups, rate limiting and monitoring before public deployment.
+Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio CMS MVP, not a production publishing platform. Add HTTPS, authorization roles, backups, rate limiting and monitoring before public deployment.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
